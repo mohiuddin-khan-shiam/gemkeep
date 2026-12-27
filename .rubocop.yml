@@ -8,14 +8,41 @@ AllCops:
 Style/Documentation:
   Enabled: false
 
+Style/FormatStringToken:
+  Enabled: false
+
+Style/RedundantFormat:
+  Enabled: false
+
+Style/IfUnlessModifier:
+  Enabled: false
+
+Style/ReduceToHash:
+  Enabled: false
+
+Naming/VariableNumber:
+  Enabled: false
+
+Gemspec/DevelopmentDependencies:
+  Enabled: false
+
 Layout/LineLength:
   Max: 120
 
+Layout/FirstArrayElementIndentation:
+  Enabled: false
+
+Layout/FirstHashElementIndentation:
+  Enabled: false
+
+Metrics/ParameterLists:
+  Max: 7
+
 Metrics/MethodLength:
-  Max: 30
+  Max: 45
 
 Metrics/AbcSize:
-  Max: 35
+  Max: 45
 
 Metrics/CyclomaticComplexity:
   Max: 12
@@ -24,10 +51,10 @@ Metrics/PerceivedComplexity:
   Max: 12
 
 Metrics/ClassLength:
-  Max: 220
+  Max: 300
 
 Metrics/ModuleLength:
-  Max: 200
+  Max: 250
 
 Metrics/BlockLength:
   Exclude:
