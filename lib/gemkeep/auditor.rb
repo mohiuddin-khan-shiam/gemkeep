@@ -113,7 +113,7 @@ module Gemkeep
       return if decl.options[:git] || decl.options[:github] || decl.options[:path]
 
       if decl.constraints.empty?
-        add_constraint_finding(decl, 'unpinned-constraint', 'warn',
+        add_constraint_finding(decl, findings, 'unpinned-constraint', 'warn',
                                "Gem '#{decl.name}' has no version constraint",
                                'Specify a pessimistic constraint such as ~> x.y.')
         return
@@ -122,12 +122,12 @@ module Gemkeep
       unbounded = decl.constraints.all? { |c| LOOSE_CONSTRAINT_RE.match?(c) }
       return unless unbounded
 
-      add_constraint_finding(decl, 'loose-constraint', 'warn',
+      add_constraint_finding(decl, findings, 'loose-constraint', 'warn',
                              "Gem '#{decl.name}' uses unbounded version constraint '#{decl.constraints.join(', ')}'",
                              'Add an upper bound or switch to ~> x.y to prevent breaking upgrades.')
     end
 
-    def add_constraint_finding(decl, rule, severity, message, hint)
+    def add_constraint_finding(decl, findings, rule, severity, message, hint)
       findings << Finding.new(
         rule: rule,
         severity: severity,
