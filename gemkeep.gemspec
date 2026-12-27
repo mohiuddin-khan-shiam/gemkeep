@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   spec.executables = ['gemkeep']
   spec.require_paths = ['lib']
 
-  spec.add_development_dependency 'minitest', '~> 5.20'
+  spec.add_development_dependency 'minitest', '~> 6.1'
   spec.add_development_dependency 'rake', '~> 13.1'
   spec.add_development_dependency 'rubocop', '~> 1.65'
 end
