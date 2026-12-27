@@ -1,0 +1,18 @@
+name: Feature request
+description: Propose a new audit rule, report format, or CLI option.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What dependency governance or audit gap does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected CLI flags, policy schema keys, or report fields.
+    validations:
+      required: true

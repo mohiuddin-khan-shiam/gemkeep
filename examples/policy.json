@@ -1,0 +1,29 @@
+{
+  "allowed_licenses": [
+    "MIT",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Apache-2.0",
+    "ISC"
+  ],
+  "denied_licenses": [
+    "GPL-2.0",
+    "GPL-3.0",
+    "AGPL-3.0",
+    "GPL-2.0-only",
+    "GPL-3.0-only",
+    "AGPL-3.0-only"
+  ],
+  "gem_licenses": {
+    "faraday": "MIT",
+    "minitest": "MIT",
+    "puma": "BSD-3-Clause",
+    "rack": "MIT"
+  },
+  "allow_git_without_ref": false,
+  "allow_path_sources": false,
+  "allow_loose_constraints": false,
+  "target_ruby": "3.3.4",
+  "ignore_gems": [],
+  "strict": true
+}

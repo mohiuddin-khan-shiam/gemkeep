@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Ruby ${{ matrix.ruby-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby-version: ["3.2", "3.3"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+          bundler-cache: true
+
+      - name: Run Minitest suite
+        run: bundle exec rake test
+
+      - name: Run RuboCop
+        run: bundle exec rubocop
+
+      - name: Smoke-test CLI on sample fixtures
+        run: >
+          bundle exec exe/gemkeep audit
+          --gemfile examples/Gemfile.sample
+          --lockfile examples/Gemfile.lock.sample
+          --policy examples/policy.json
+          --format spdx
+          --fail-on none
+          -o /tmp/gemkeep-sample.spdx.json

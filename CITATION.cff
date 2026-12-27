@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: gemkeep
+message: "If you reference gemkeep in documentation or tooling evaluations, please cite it using this metadata."
+type: software
+authors:
+  - name: "S. M. Mohiuddin Khan Shiam"
+version: 0.1.0
+date-released: 2026-12-27
+license: MIT
+abstract: "Zero-runtime-dependency Ruby Gemfile, Gemfile.lock, and gemspec policy auditor with terminal, JSON, Markdown, and SPDX-lite SBOM reporting."

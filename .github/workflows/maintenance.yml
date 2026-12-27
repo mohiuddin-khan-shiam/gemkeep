@@ -1,0 +1,30 @@
+name: Maintenance
+
+on:
+  schedule:
+    # Weekly non-round UTC check (Tuesdays at 04:23 UTC)
+    - cron: "23 4 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health-check:
+    name: Scheduled test and gem build verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Run test suite
+        run: bundle exec rake test
+
+      - name: Validate gemspec builds cleanly
+        run: gem build gemkeep.gemspec -o /tmp/gemkeep.gem

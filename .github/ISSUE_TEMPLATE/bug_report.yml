@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a parsing error, false positive, or CLI crash in gemkeep.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and include anonymized Gemfile/lockfile snippets.
+    validations:
+      required: true
+  - type: input
+    id: ruby_version
+    attributes:
+      label: Ruby version
+      placeholder: "e.g. 3.3.4"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      render: shell
+    validations:
+      required: true
